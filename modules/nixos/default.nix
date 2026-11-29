@@ -1,7 +1,9 @@
 {
   apps = import ./apps;
+  brightness = import ./brightness.nix;
   cachyos = import ./cachyos.nix;
   desktop = import ./desktop.nix;
+  disk = import ./disk.nix;
   gaming = import ./gaming.nix;
   garbage = import ./garbage.nix;
   hardening = import ./hardening.nix;
@@ -11,7 +13,6 @@
   plasma = import ./desktop/plasma.nix;
   services = import ./services;
   sops = import ./sops.nix;
+  storage = import ./storage.nix;
   virt = import ./virt.nix;
-  disk = import ./disk.nix;
-  brightness = import ./brightness.nix;
 }

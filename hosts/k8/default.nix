@@ -27,6 +27,7 @@ lib.nixos.mkHost {
     self.nixosModules.desktop
     self.nixosModules.gaming
     self.nixosModules.garbage
+    self.nixosModules.storage
     self.nixosModules.home-manager
     self.nixosModules.performance
     # self.nixosModules.plasma
