@@ -64,6 +64,15 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
+    # canari : g3 uniquement, unstable en attendant la sortie de 26.11
+    nixpkgs-next.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    plasma-manager-next = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs-next";
+      inputs.home-manager.follows = "home-manager";
+    };
+
   };
 
   outputs =
@@ -73,6 +82,8 @@
       home-manager,
       nixos-lima,
       colmena,
+      nixpkgs-next,
+      plasma-manager-next,
       ...
     }:
     let
@@ -121,6 +132,7 @@
       homeModules = (import ./modules/home-manager) // {
         noctalia = inputs.noctalia.homeModules.default;
         plasma = inputs.plasma-manager.homeManagerModules.plasma-manager;
+        plasma-next = inputs.plasma-manager-next.homeManagerModules.plasma-manager;
         nix-flatpak = inputs.nix-flatpak.homeManagerModules.nix-flatpak;
       };
 
@@ -129,8 +141,17 @@
           inherit inputs lib self;
         };
 
+        # g3 = import ./hosts/g3 {
+        #   inherit inputs lib self;
+        # };
+
         g3 = import ./hosts/g3 {
-          inherit inputs lib self;
+          inherit lib self;
+          nixpkgsInput = nixpkgs-next;
+          inputs = inputs // {
+            nixpkgs = nixpkgs-next;
+            plasma-manager = plasma-manager-next;
+          };
         };
 
         lima = import ./hosts/lima {
@@ -200,24 +221,21 @@
               targetHost,
               homeConfiguration,
             }:
-
             let
               app = pkgs.writeShellApplication {
                 inherit name;
-
                 runtimeInputs = [
+                  pkgs.nix
                   pkgs.openssh
-                  inputs.home-manager.packages.${system}.default
                 ];
-
                 text = ''
                   target_host="''${TARGET_HOST:-${targetHost}}"
 
-                  echo "Deploying Home Manager configuration to $target_host"
+                  out=$(nix build --no-link --print-out-paths \
+                    ".#homeConfigurations.\"${homeConfiguration}\".activationPackage")
 
-                  exec ssh "$target_host" \
-                    'nix run home-manager -- switch --flake "github:barnaby0x0/nix-config/develop#${homeConfiguration}" --refresh' \
-                    "$@"
+                  nix copy --to "ssh-ng://$target_host" "$out"
+                  exec ssh "$target_host" "$out/activate"
                 '';
               };
             in
@@ -226,6 +244,39 @@
               program = "${app}/bin/${name}";
               meta.description = "Deploy Home Manager configuration ${homeConfiguration}";
             };
+
+          # mkInstallHome =
+          #   {
+          #     name,
+          #     targetHost,
+          #     homeConfiguration,
+          #   }:
+
+          #   let
+          #     app = pkgs.writeShellApplication {
+          #       inherit name;
+
+          #       runtimeInputs = [
+          #         pkgs.openssh
+          #         inputs.home-manager.packages.${system}.default
+          #       ];
+
+          #       text = ''
+          #         target_host="''${TARGET_HOST:-${targetHost}}"
+
+          #         echo "Deploying Home Manager configuration to $target_host"
+
+          #         exec ssh "$target_host" \
+          #           'nix run home-manager -- switch --flake "github:barnaby0x0/nix-config/develop#${homeConfiguration}" --refresh' \
+          #           "$@"
+          #       '';
+          #     };
+          #   in
+          #   {
+          #     type = "app";
+          #     program = "${app}/bin/${name}";
+          #     meta.description = "Deploy Home Manager configuration ${homeConfiguration}";
+          #   };
 
         in
         {
@@ -264,6 +315,7 @@
       colmenaHive = colmena.lib.makeHive {
         meta = {
           nixpkgs = import nixpkgs { system = "x86_64-linux"; };
+          nodeNixpkgs.g3 = import nixpkgs-next { system = "x86_64-linux"; };
           nodeSpecialArgs.g3 = self.nixosConfigurations.g3._module.specialArgs;
           nodeSpecialArgs.k8 = self.nixosConfigurations.k8._module.specialArgs;
         };

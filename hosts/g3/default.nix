@@ -2,13 +2,18 @@
   inputs,
   lib,
   self,
+  nixpkgsInput ? inputs.nixpkgs,
 }:
 
 lib.nixos.mkHost {
+  inherit nixpkgsInput;
   system = "x86_64-linux";
 
   specialArgs = {
-    inherit inputs self;
+    inherit self;
+    inputs = inputs // {
+      nixpkgs = nixpkgsInput;
+    };
     users = import ./users { inherit self; };
   };
 
@@ -23,11 +28,11 @@ lib.nixos.mkHost {
     inputs.impermanence.nixosModules.impermanence
     self.nixosModules.garbage
     self.nixosModules.home-manager
-    # self.nixosModules.niri
-    self.nixosModules.plasma
+    self.nixosModules.niri
+    # self.nixosModules.plasma
     self.nixosModules.hardening
-    # self.nixosModules.sops
-    # inputs.sops-nix.nixosModules.sops
+    self.nixosModules.sops
+    inputs.sops-nix.nixosModules.sops
     { services.flatpak.enable = true; }
     self.nixosModules.disk
     self.nixosModules.services

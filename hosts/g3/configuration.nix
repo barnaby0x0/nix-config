@@ -243,7 +243,8 @@
         "github.com/daaku/caddy-ssh@v0.10.0"
       ];
 
-      hash = "sha256-MhzeZOj4qOIKDwGg0Poz6IAsh+OvSWxIBeSrBwU4NXo=";
+      # hash = "sha256-MhzeZOj4qOIKDwGg0Poz6IAsh+OvSWxIBeSrBwU4NXo=";
+      hash = "sha256-uKzQ2W8R3MAwKLu+yJoe9Dhu8AYtjlKJdXiaIPiJFzg=";
     };
 
     virtualHosts."g3.proxlab.cc:8443" = {
