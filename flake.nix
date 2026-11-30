@@ -220,24 +220,21 @@
               targetHost,
               homeConfiguration,
             }:
-
             let
               app = pkgs.writeShellApplication {
                 inherit name;
-
                 runtimeInputs = [
+                  pkgs.nix
                   pkgs.openssh
-                  inputs.home-manager.packages.${system}.default
                 ];
-
                 text = ''
                   target_host="''${TARGET_HOST:-${targetHost}}"
 
-                  echo "Deploying Home Manager configuration to $target_host"
+                  out=$(nix build --no-link --print-out-paths \
+                    ".#homeConfigurations.\"${homeConfiguration}\".activationPackage")
 
-                  exec ssh "$target_host" \
-                    'nix run home-manager -- switch --flake "github:barnaby0x0/nix-config/develop#${homeConfiguration}" --refresh' \
-                    "$@"
+                  nix copy --to "ssh-ng://$target_host" "$out"
+                  exec ssh "$target_host" "$out/activate"
                 '';
               };
             in
@@ -246,6 +243,39 @@
               program = "${app}/bin/${name}";
               meta.description = "Deploy Home Manager configuration ${homeConfiguration}";
             };
+
+          # mkInstallHome =
+          #   {
+          #     name,
+          #     targetHost,
+          #     homeConfiguration,
+          #   }:
+
+          #   let
+          #     app = pkgs.writeShellApplication {
+          #       inherit name;
+
+          #       runtimeInputs = [
+          #         pkgs.openssh
+          #         inputs.home-manager.packages.${system}.default
+          #       ];
+
+          #       text = ''
+          #         target_host="''${TARGET_HOST:-${targetHost}}"
+
+          #         echo "Deploying Home Manager configuration to $target_host"
+
+          #         exec ssh "$target_host" \
+          #           'nix run home-manager -- switch --flake "github:barnaby0x0/nix-config/develop#${homeConfiguration}" --refresh' \
+          #           "$@"
+          #       '';
+          #     };
+          #   in
+          #   {
+          #     type = "app";
+          #     program = "${app}/bin/${name}";
+          #     meta.description = "Deploy Home Manager configuration ${homeConfiguration}";
+          #   };
 
         in
         {

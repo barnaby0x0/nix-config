@@ -26,7 +26,12 @@ let
     in
 
     mkHomeConfiguration {
-      inherit system userConfig;
+      inherit system userConfig homeManagerInput;
+
+      pkgs = import nixpkgsInput {
+        inherit system;
+        config.allowUnfreePredicate = lib.commons.unfree.predicate;
+      };
 
       specialArgs = {
         inherit self inputs;
