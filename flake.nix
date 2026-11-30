@@ -132,6 +132,7 @@
       homeModules = (import ./modules/home-manager) // {
         noctalia = inputs.noctalia.homeModules.default;
         plasma = inputs.plasma-manager.homeManagerModules.plasma-manager;
+        plasma-next = inputs.plasma-manager-next.homeManagerModules.plasma-manager;
         nix-flatpak = inputs.nix-flatpak.homeManagerModules.nix-flatpak;
       };
 

@@ -20,7 +20,8 @@
           # ./user/persistence.nix
           ./user/plasma.nix
           self.homeModules.nix-flatpak
-          self.homeModules.plasma
+          # self.homeModules.plasma
+          self.homeModules.plasma-next
           self.homeModules.profiles.niri
           self.homeModules.profiles.base
         ];
