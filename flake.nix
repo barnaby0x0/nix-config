@@ -338,6 +338,6 @@
       };
 
       # Formatter Nix
-      formatter = forAllSystems (system: (lib.commons.mkPkgs system).nixfmt);
+      formatter = forAllSystems (system: (lib.commons.mkPkgs system).nixfmt-tree);
     };
 }
