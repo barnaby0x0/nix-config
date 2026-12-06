@@ -65,6 +65,15 @@
         return polkit.Result.YES;
       }
     });
+
+    polkit.addRule(function(action, subject) {
+      if (
+        action.id == "org.freedesktop.UPower.PowerProfiles.switch-profile" &&
+        subject.isInGroup("wheel")
+      ) {
+        return polkit.Result.YES;
+      }
+    });
   '';
 
   # Fichier statique
@@ -152,62 +161,63 @@
       age
     ];
 
-    persistence."/nix/persist" = {
-      hideMounts = true;
+    # persistence."/nix/persist" = {
+    #   hideMounts = true;
 
-      directories = [
-        "/var/lib/nixos"
-        "/var/log"
-        "/var/lib/sops-nix"
-      ];
+    #   directories = [
+    #     "/var/lib/nixos"
+    #     "/var/log"
+    #     "/var/lib/sops-nix"
+    #     "/var/lib/power-profiles-daemon"
+    #   ];
 
-      files = [
-        "/etc/machine-id"
-      ];
+    #   files = [
+    #     "/etc/machine-id"
+    #   ];
 
-      users.user = {
-        directories = [
-          ".config"
-          ".dotfiles"
-          ".hist"
-          ".local"
-          ".local/state/nix-config"
-          ".password-store"
-          ".secret"
-          ".steam"
-          "Bureau"
-          "Documents"
-          "Downloads"
-          "Pictures"
-          "Téléchargements"
-          "Videos"
-          "Workspace"
-          ".wallpapers"
-          {
-            directory = ".gnupg";
-            mode = "0700";
-          }
-          {
-            directory = ".ssh";
-            mode = "0700";
-          }
-          {
-            directory = ".local/share/keyrings";
-            mode = "0700";
-          }
+    #   users.user = {
+    #     directories = [
+    #       ".config"
+    #       ".dotfiles"
+    #       ".hist"
+    #       ".local"
+    #       ".local/state/nix-config"
+    #       ".password-store"
+    #       ".secret"
+    #       ".steam"
+    #       "Bureau"
+    #       "Documents"
+    #       "Downloads"
+    #       "Pictures"
+    #       "Téléchargements"
+    #       "Videos"
+    #       "Workspace"
+    #       ".wallpapers"
+    #       {
+    #         directory = ".gnupg";
+    #         mode = "0700";
+    #       }
+    #       {
+    #         directory = ".ssh";
+    #         mode = "0700";
+    #       }
+    #       {
+    #         directory = ".local/share/keyrings";
+    #         mode = "0700";
+    #       }
 
-          {
-            directory = ".zsh";
-            mode = "0700";
-          }
-        ];
-        files = [
-          ".p10k.zsh"
-          ".bash_history"
-          ".gitconfig"
-        ];
-      };
-    };
+    #       {
+    #         directory = ".zsh";
+    #         mode = "0700";
+    #       }
+    #     ];
+    #     files = [
+    #       ".p10k.zsh"
+    #       ".bash_history"
+    #       ".gitconfig"
+    #     ];
+    #   };
+    # };
   };
 
   users = {
