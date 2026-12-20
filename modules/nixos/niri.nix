@@ -69,6 +69,7 @@
 
   # Batterie dans la barre et le centre de contrôle de Noctalia
   services.upower.enable = lib.mkDefault true;
+  services.power-profiles-daemon.enable = true;
 
   # L'écran de verrouillage de Noctalia s'authentifie via le service PAM `login`
   # (déjà présent sur NixOS), donc aucun service PAM dédié n'est nécessaire.
