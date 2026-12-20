@@ -25,7 +25,7 @@ lib.nixos.mkHost {
     inputs.impermanence.nixosModules.impermanence
     self.buildModules.qemu-aarch64
     self.nixosModules.cachyos
-    # self.nixosModules.desktop
+    self.nixosModules.desktop
     self.nixosModules.gaming
     self.nixosModules.garbage
     self.nixosModules.storage
