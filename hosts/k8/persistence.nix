@@ -5,6 +5,7 @@
 
     directories = [
       "/var/lib/nixos"
+      "/var/lib/libvirt"
       "/var/log"
       "/var/lib/sops-nix"
       "/var/lib/power-profiles-daemon"
