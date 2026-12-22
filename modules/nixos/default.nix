@@ -15,4 +15,5 @@
   sops = import ./sops.nix;
   storage = import ./storage.nix;
   virt = import ./virt.nix;
+  podman = import ./podman.nix;
 }

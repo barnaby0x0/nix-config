@@ -35,6 +35,15 @@ lib.nixos.mkHost {
     self.nixosModules.services
     self.nixosModules.virt
     self.nixosModules.niri
+    self.nixosModules.podman
+    {
+      my.podman = {
+        enable = true;
+        users = [ "user" ];
+        lingerUsers = [ "user" ];
+      };
+    }
+
     # self.nixosModules.disk
     # {
     #   services.flatpak.enable = true;

@@ -5,6 +5,7 @@
 
     directories = [
       "/var/lib/nixos"
+      "/var/lib/libvirt"
       "/var/log"
       "/var/lib/sops-nix"
       "/var/lib/power-profiles-daemon"
@@ -17,6 +18,7 @@
     users.user = {
       directories = [
         ".config"
+        ".custom"
         ".dotfiles"
         ".hist"
         ".local"
@@ -25,6 +27,7 @@
         ".secret"
         ".steam"
         "Bureau"
+        "bin"
         "Documents"
         "Downloads"
         "Pictures"
@@ -32,6 +35,7 @@
         "Videos"
         "Workspace"
         ".wallpapers"
+        ".var/app"
         {
           directory = ".gnupg";
           mode = "0700";
