@@ -159,6 +159,7 @@
       zsh
       sops
       age
+      sqlite
     ];
 
     # persistence."/nix/persist" = {

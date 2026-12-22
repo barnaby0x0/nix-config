@@ -18,6 +18,7 @@
     users.user = {
       directories = [
         ".config"
+        ".custom"
         ".dotfiles"
         ".hist"
         ".local"
@@ -26,6 +27,7 @@
         ".secret"
         ".steam"
         "Bureau"
+        "bin"
         "Documents"
         "Downloads"
         "Pictures"
