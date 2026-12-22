@@ -35,6 +35,7 @@
         "Videos"
         "Workspace"
         ".wallpapers"
+        ".var/app"
         {
           directory = ".gnupg";
           mode = "0700";
