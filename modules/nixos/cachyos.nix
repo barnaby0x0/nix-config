@@ -1,6 +1,8 @@
 {
   config,
   lib,
+  pkgs,
+  inputs,
   ...
 }:
 
@@ -17,7 +19,14 @@
   };
 
   config = {
-    # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+    nix.settings = {
+      extra-substituters = [ "https://cache.lantian.pub/lantian" ];
+      extra-trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
+    };
+
+    nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+    # boot.kernelPackages = inputs.nix-cachyos-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages-cachyos-latest;
 
     boot.kernelParams = lib.optionals (config.cachyos.cpu == "amd") [
       "amd_pstate=active"
