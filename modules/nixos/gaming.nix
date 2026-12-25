@@ -5,6 +5,10 @@
 
 {
 
+  imports = [
+    ./g29.nix
+  ];
+
   programs = {
     steam = {
       enable = true;
