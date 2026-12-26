@@ -6,7 +6,7 @@
 {
 
   imports = [
-    ./g29.nix
+    ./g23.nix
   ];
 
   programs = {
