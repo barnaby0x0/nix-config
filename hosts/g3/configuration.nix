@@ -244,7 +244,7 @@
       ];
 
       # hash = "sha256-MhzeZOj4qOIKDwGg0Poz6IAsh+OvSWxIBeSrBwU4NXo=";
-      hash = "sha256-uKzQ2W8R3MAwKLu+yJoe9Dhu8AYtjlKJdXiaIPiJFzg=";
+      hash = "sha256-xrYtQH5cJoD3u+SDM7vdH6sAntP1fOIjP5iLuQAGzGU=";
     };
 
     virtualHosts."g3.proxlab.cc:8443" = {
