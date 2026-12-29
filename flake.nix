@@ -74,6 +74,8 @@
     };
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # temporaire : fix du build Vulkan (PR nixpkgs #605331)
+    nixpkgs-llm.url = "github:NixOS/nixpkgs/e81c01971c684c8202a5143923f1b67a193e9287";
 
   };
 
@@ -93,6 +95,7 @@
       unfreePackages = [
         "vim-yaml"
         "veracrypt"
+        "open-webui"
       ];
 
       lib = import ./lib {

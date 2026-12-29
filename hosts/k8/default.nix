@@ -24,6 +24,7 @@ lib.nixos.mkHost {
     inputs.home-manager.nixosModules.home-manager
     inputs.impermanence.nixosModules.impermanence
     self.buildModules.qemu-aarch64
+    self.nixosModules.qwen4
     self.nixosModules.cachyos
     self.nixosModules.desktop
     self.nixosModules.gaming
