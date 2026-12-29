@@ -35,7 +35,7 @@
           hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL";
           alias = "qwen4-35b-a3b";
           n-gpu-layers = "99";
-          ctx-size = "32768";
+          ctx-size = "65536"; 
           flash-attn = "on";
           cache-type-k = "q8_0";
           cache-type-v = "q8_0";
