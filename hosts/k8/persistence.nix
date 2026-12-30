@@ -4,13 +4,14 @@
     hideMounts = true;
 
     directories = [
-      "/var/lib/nixos"
-      "/var/lib/libvirt"
-      "/var/lib/NetworkManager"
       "/etc/NetworkManager/system-connections"
-      "/var/log"
-      "/var/lib/sops-nix"
+      "/var/lib/NetworkManager"
+      "/var/lib/libvirt"
+      "/var/lib/nixos"
       "/var/lib/power-profiles-daemon"
+      "/var/lib/sops-nix"
+      "/var/lib/systemd/backlight"
+      "/var/log"
     ];
 
     files = [
@@ -25,19 +26,20 @@
         ".hist"
         ".local"
         ".local/state/nix-config"
+        ".local/state/wireplumber"
         ".password-store"
         ".secret"
         ".steam"
+        ".var/app"
+        ".wallpapers"
         "Bureau"
-        "bin"
         "Documents"
         "Downloads"
         "Pictures"
         "Téléchargements"
         "Videos"
         "Workspace"
-        ".wallpapers"
-        ".var/app"
+        "bin"
         {
           directory = ".gnupg";
           mode = "0700";
