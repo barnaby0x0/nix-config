@@ -16,6 +16,16 @@ in
         autoupdate = false;
         share = "disabled";
 
+        web = {
+          enable = true;
+          extraArgs = [
+            "--hostname"
+            "127.0.0.1"
+            "--port"
+            "4096"
+          ];
+        };
+
         providers.k8 = {
           name = "llama.cpp sur k8";
           package = "aisdk:@ai-sdk/openai-compatible";
