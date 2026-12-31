@@ -7,6 +7,7 @@
   firefox = import ./firefox.nix;
   git = import ./git.nix;
   niri = import ./niri.nix;
+  opencode = import ./opencode.nix;
   polkit = import ./polkit.nix;
   portal = import ./portal.nix;
   shell = import ./shell.nix;

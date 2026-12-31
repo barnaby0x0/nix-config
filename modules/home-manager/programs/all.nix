@@ -9,6 +9,7 @@
     ./firefox.nix
     ./git.nix
     ./niri.nix
+    ./opencode.nix
     ./polkit.nix
     ./portal.nix
     ./shell.nix
