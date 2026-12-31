@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./aichat.nix
     ./brave.nix
     ./codium.nix
     ./common.nix

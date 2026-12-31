@@ -1,4 +1,5 @@
 {
+  aichat = import ./aichat.nix;
   all = import ./all.nix;
   brave = import ./brave.nix;
   codium = import ./codium.nix;
