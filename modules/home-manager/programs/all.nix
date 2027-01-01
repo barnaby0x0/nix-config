@@ -13,6 +13,7 @@
     ./polkit.nix
     ./portal.nix
     ./shell.nix
+    ./skills.nix
     ./terminator.nix
     ./theme.nix
     ./tmux.nix

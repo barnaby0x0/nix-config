@@ -11,6 +11,7 @@
   polkit = import ./polkit.nix;
   portal = import ./portal.nix;
   shell = import ./shell.nix;
+  skills = import ./skills.nix;
   terminator = import ./terminator.nix;
   theme = import ./theme.nix;
   tmux = import ./tmux.nix;
