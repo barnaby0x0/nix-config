@@ -13,7 +13,7 @@ let
     rev = "39ea28a197188f220dc504ff1c1d3f8ea1543f91";
   };
 
-    pmSkills = builtins.fetchGit {
+  pmSkills = builtins.fetchGit {
     url = "https://github.com/mohitagw15856/pm-claude-skills";
     rev = "f04474c1aa9ebe44f89c9963c008e5b28683d3b1";
   };
