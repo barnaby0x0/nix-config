@@ -16,5 +16,5 @@
   storage = import ./storage.nix;
   virt = import ./virt.nix;
   podman = import ./podman.nix;
-  qwen4 = import ./qwen4.nix;
+  ai = import ./ai.nix;
 }

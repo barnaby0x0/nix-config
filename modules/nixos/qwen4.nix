@@ -55,6 +55,25 @@
           top-k = "20";
           min-p = "0.0";
         };
+
+        "Qwen4-35B-A3B-uncensored" = {
+          hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL";
+          alias = "qwen4-uncensored";
+          lora = "${pkgs.fetchurl {
+            url = "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/main/lora/Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf";
+            # nix store prefetch-file https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/main/lora/Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf
+            hash = "sha256-NaWuaGziQNZAIkMD3jbKVNE0M1jGWqOVdFU9TlGKHHw=";
+          }}";
+          ctx-size = "65536";
+          n-gpu-layers = "99";
+          flash-attn = "on";
+          cache-type-k = "q8_0";
+          cache-type-v = "q8_0";
+          load-mode = "mmap";
+          lazy-mode = "on";
+          override-tensor = "per_layer_token_embd=CPU";
+        };
+
       };
     };
   };
