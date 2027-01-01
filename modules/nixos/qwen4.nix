@@ -62,7 +62,7 @@
           lora = "${pkgs.fetchurl {
             url = "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/main/lora/Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf";
             # nix store prefetch-file https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/main/lora/Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf
-            hash = "sha256-NaWuaGziQNZAIkMD3jbKVNE0M1jGWqOVdFU9TlGKHHw="; 
+            hash = "sha256-NaWuaGziQNZAIkMD3jbKVNE0M1jGWqOVdFU9TlGKHHw=";
           }}";
           ctx-size = "65536";
           n-gpu-layers = "99";
