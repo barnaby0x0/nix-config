@@ -13,9 +13,14 @@ let
     rev = "39ea28a197188f220dc504ff1c1d3f8ea1543f91";
   };
 
-  # La liste : ajoute tes skills ici
+  currencyConverter = builtins.fetchGit {
+    url = "https://github.com/dkyazzentwatwa/chatgpt-skills";
+    rev = "103b4308f65df393e76765cb1ce12395d9cf5106";
+  };
+
   skills = {
     libreoffice-calc = "${libreofficeSkills}/skills/libreoffice-calc";
+    currency-converter = "${currencyConverter}/skills/currency-converter";
   };
 
   zipSkill =
