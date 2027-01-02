@@ -37,6 +37,7 @@ lib.nixos.mkHost {
     self.nixosModules.virt
     self.nixosModules.niri
     self.nixosModules.podman
+    self.nixosModules.fix-overlays
     {
       my.podman = {
         enable = true;

@@ -17,4 +17,5 @@
   virt = import ./virt.nix;
   podman = import ./podman.nix;
   ai = import ./ai.nix;
+  fix-overlays = import ./fix_overlays.nix;
 }
